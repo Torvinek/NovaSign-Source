@@ -1,0 +1,12 @@
+{
+  "name": "NovaSign",
+  "identifier": "pl.torvin.novasign.source",
+  "subtitle": "IPA library and signing",
+  "description": "Releases of NovaSign for iPhone and iPad.",
+  "website": "https://torvinek.github.io/NovaSign-Source/",
+  "sourceURL": "https://torvinek.github.io/NovaSign-Source/apps.json",
+  "iconURL": "https://torvinek.github.io/NovaSign-Source/icon.png",
+  "tintColor": "#6366F1",
+  "apps": [],
+  "news": []
+}

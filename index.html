@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaSign — katalog aplikacji</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root{color-scheme:light dark;--background:#f4f4fa;--panel:#fff;--text:#17172c;--muted:#565674;--line:#dedeef;--action:#4f46d5}
+    @media(prefers-color-scheme:dark){:root{--background:#110f23;--panel:#1c1932;--text:#f4f1ff;--muted:#bcbbd8;--line:#383450;--action:#5448df}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--background);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+    main{max-width:45rem;margin:auto;padding:clamp(2rem,7vw,5rem) 1.25rem}
+    header{display:flex;align-items:center;gap:1.15rem;margin-bottom:1.5rem}
+    header img{width:4.7rem;height:4.7rem;border-radius:20%}
+    h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.1em 0;letter-spacing:-.04em}
+    p{margin:.4em 0;color:var(--muted)}
+    section{margin-top:1rem;padding:1.25rem;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+    h2{margin:0 0 .45rem;font-size:1.15rem}
+    .row{display:flex;gap:.55rem;flex-wrap:wrap;margin:.8rem 0 .35rem}
+    input{flex:1;min-width:0;width:100%;padding:.55rem .65rem;background:var(--background);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+    button,.button{background:var(--action);color:white;border:0;border-radius:8px;padding:.55rem .85rem;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+    [hidden]{display:none!important}
+    a{color:inherit;text-underline-offset:.2em}
+    .mono{font-size:.875rem;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon.png" alt="">
+      <div><h1>NovaSign</h1><p>Katalog i menedżer pakietów IPA dla iPhone’a i iPada.</p></div>
+    </header>
+    <section>
+      <h2>Dodaj źródło</h2>
+      <p>W AltStore Classic lub Feather otwórz Źródła, wybierz przycisk + i wklej adres.</p>
+      <div class="row">
+        <input id="source" aria-label="Adres źródła" readonly value="https://torvinek.github.io/NovaSign-Source/apps.json">
+        <button id="copy" type="button">Kopiuj</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <section>
+      <h2 id="version">Najnowsza wersja</h2>
+      <p id="notes">Wczytywanie katalogu…</p>
+      <p id="requirements"></p>
+      <a id="download" class="button" hidden>Niepodpisane IPA</a>
+      <div class="row mono"><a href="https://github.com/Torvinek/NovaSign-Source/releases">Wydania, sumy SHA-256 i kod źródłowy</a></div>
+    </section>
+  </main>
+  <script>
+    const source = document.querySelector('#source');
+    const status = document.querySelector('#status');
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.value);
+        status.textContent = 'Adres skopiowany.';
+      } catch {
+        source.select();
+        status.textContent = 'Skopiuj zaznaczony adres.';
+      }
+    });
+    fetch('apps.json', {cache: 'no-cache'}).then(response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(catalog => {
+      const current = catalog.apps[0]?.versions[0];
+      if (!current) {
+        document.querySelector('#notes').textContent = 'Wydanie w przygotowaniu.';
+        return;
+      }
+      document.querySelector('#version').textContent = 'NovaSign ' + current.version;
+      document.querySelector('#notes').textContent = current.localizedDescription;
+      document.querySelector('#requirements').textContent = 'iOS i iPadOS ' + current.minOSVersion + '+ · ARM64 · pakiet do samodzielnego podpisania';
+      const link = document.querySelector('#download');
+      link.href = current.downloadURL;
+      link.hidden = false;
+    }).catch(() => {
+      document.querySelector('#notes').textContent = 'Katalog jest chwilowo niedostępny. Sprawdź listę wydań.';
+    });
+  </script>
+</body>
+</html>
