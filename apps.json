@@ -5,7 +5,7 @@
   "description": "Releases of NovaSign for iPhone and iPad.",
   "website": "https://torvinek.github.io/NovaSign-Source/",
   "sourceURL": "https://torvinek.github.io/NovaSign-Source/apps.json",
-  "iconURL": "https://torvinek.github.io/NovaSign-Source/icon.png",
+  "iconURL": "https://torvinek.github.io/NovaSign-Source/icon.png?v=2",
   "tintColor": "#6366F1",
   "apps": [
     {
@@ -14,7 +14,7 @@
       "developerName": "Torvinek",
       "subtitle": "Manage IPA files and sign authorized apps",
       "localizedDescription": "Browse repositories, download IPA packages and sign apps with your own Apple certificate.",
-      "iconURL": "https://torvinek.github.io/NovaSign-Source/icon.png",
+      "iconURL": "https://torvinek.github.io/NovaSign-Source/icon.png?v=2",
       "tintColor": "#6366F1",
       "versions": [
         {
