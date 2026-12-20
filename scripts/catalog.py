@@ -87,7 +87,7 @@ def publish(args: argparse.Namespace) -> None:
         "downloadURL": default["downloadURL"],
         "size": default["size"],
     }]
-    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
